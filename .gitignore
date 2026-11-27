@@ -1,0 +1,17 @@
+# Databáze s daty ze stažených rejstříků (osobní údaje) – nikdy nenahrávat
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.pyc
+
+# Lokální nastavení a pomocné soubory
+.claude/
+.DS_Store
+.env
+cedrinfo.html
+dmf.html
+red.html

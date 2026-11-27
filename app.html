@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLARIX MONITOR – Aplikace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2574c3;--blue-dark:#0b4a91;--blue-deep:#123d82;--navy:#0e2f66;--ink:#171717;--ink-2:#3d4451;--muted:#6b7280;
+  --bg:#fff;--soft:#f2f6f9;--soft-2:#e6eef5;--line:#d5e0ea;--green:#1f8a5b;--red:#c0283a;--amber:#b26a00;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:Roboto,system-ui,sans-serif;color:var(--ink);background:var(--soft);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-dark)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:500;transition:.2s;white-space:nowrap;text-decoration:none}
+.btn-primary{background:linear-gradient(180deg,var(--blue),var(--blue-dark));color:#fff}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-white{background:#fff;color:var(--blue-dark);box-shadow:0 1px 0 var(--line),0 2px 8px rgba(14,47,102,.06)}
+.btn-white:hover{background:var(--soft-2)}
+.btn-danger{color:var(--red)}
+.btn-sm{padding:7px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.field{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;outline:0;font-size:15px;font-weight:400}
+.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,116,195,.15)}
+.card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:0 1px 0 var(--line)}
+.muted{color:var(--muted)}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:4px 9px;border-radius:999px;white-space:nowrap;text-transform:uppercase}
+.pill.w{background:#fff3df;color:var(--amber)}.pill.ok{background:#e3f2ea;color:var(--green)}.pill.s{background:#e8f0fa;color:var(--blue-dark)}
+.pill.x{background:#fde7e7;color:var(--red)}.pill.g{background:#eef1f4;color:var(--ink-2)}
+
+/* header */
+header{background:linear-gradient(110deg,var(--navy),#1f57b8);color:#fff}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.06em;color:#fff;text-decoration:none}
+.logo i{display:grid;gap:3px}.logo i b{display:block;height:4px;border-radius:2px;background:#fff}
+.logo i b:nth-child(1){width:20px}.logo i b:nth-child(2){width:15px}.logo i b:nth-child(3){width:20px}
+.logo span{font-weight:400;letter-spacing:.14em;font-size:.72em;opacity:.85}
+.tabs{display:flex;gap:4px}
+.tabs button{padding:9px 14px;border-radius:10px;color:#dbe7f7;font-weight:500;position:relative}
+.tabs button.on,.tabs button:hover{background:rgba(255,255,255,.14);color:#fff}
+.tabs .dot{position:absolute;top:4px;right:4px;min-width:18px;height:18px;border-radius:9px;background:#f0a43a;color:#111;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:#dbe7f7}
+.who .btn-white{color:var(--blue-dark)}
+
+/* hero search */
+.hero{background:linear-gradient(110deg,var(--navy),#1f57b8);color:#fff;padding:28px 0 64px}
+.hero h1{font-size:clamp(24px,3vw,34px);margin-bottom:6px}
+.hero p{color:#dbe7f7;margin-bottom:22px}
+.sbox{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px;backdrop-filter:blur(10px)}
+.mode{display:flex;gap:6px;margin-bottom:12px}
+.mode button{padding:7px 14px;border-radius:999px;color:#dbe7f7;font-size:14px;font-weight:500}
+.mode button.on{background:#fff;color:var(--blue-dark)}
+.srow{display:flex;gap:10px;background:#fff;border-radius:14px;padding:6px 6px 6px 16px;align-items:center}
+.srow input{flex:1;border:0;outline:0;font-size:16px;min-width:0;padding:9px 0;background:transparent}
+.prow{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:10px;background:#fff;border-radius:14px;padding:8px}
+.prow input{border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:0;min-width:0}
+.hint{font-size:13px;color:#cfe0f3;margin-top:10px}
+
+main{margin-top:-36px;padding-bottom:64px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.results{display:grid;gap:8px}
+.res{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--soft);cursor:pointer;transition:.15s;text-align:left;width:100%}
+.res:hover,.res.on{background:var(--soft-2)}
+.res b{display:block}.res small{color:var(--muted)}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-title h2{font-size:22px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;font-size:14px}
+.kv dt{color:var(--muted)}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.box h3{font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.proc{display:grid;gap:4px;padding:12px 0;border-top:1px solid #eef2f6;font-size:14px}
+.proc:first-of-type{border-top:0;padding-top:0}
+.alert{border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
+.alert.ok{background:#e3f2ea;color:#135c3c}.alert.bad{background:#fde7e7;color:#8d1a2a}.alert.info{background:#e8f0fa;color:var(--blue-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--soft);border-radius:8px;padding:4px 8px;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+
+/* dashboard */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.tile{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:0 1px 0 var(--line)}
+.tile b{display:block;font-size:32px;font-weight:700}
+.tile span{color:var(--muted);font-size:14px}
+.tile.red b{color:var(--red)}.tile.amber b{color:var(--amber)}.tile.blue b{color:var(--blue-dark)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toolbar .search{flex:1;min-width:200px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;outline:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid #eef2f6;vertical-align:middle}
+tr:hover td{background:#fafcfe}
+td .note{border:1px solid transparent;border-radius:8px;padding:6px 8px;width:100%;min-width:120px;background:transparent;outline:0}
+td .note:hover,td .note:focus{border-color:var(--line);background:#fff}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}
+.ev{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #eef2f6}
+.ev .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:700}
+.ev .ic.isir_new{background:#fde7e7;color:var(--red)}.ev .ic.isir_change{background:#fff3df;color:var(--amber)}
+.ev .ic.dph{background:#fde7e7;color:var(--red)}.ev .ic.ares{background:#eef1f4;color:var(--ink-2)}
+.ev b{display:block}.ev small{color:var(--muted)}
+.ev.unseen{background:linear-gradient(90deg,#f1f7ff,transparent)}
+
+/* auth */
+.auth{max-width:440px;margin:0 auto}
+.auth .seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:20px}
+.auth .seg button{flex:1;padding:9px;border-radius:9px;font-weight:500;color:var(--ink-2)}
+.auth .seg button.on{background:#fff;color:var(--blue-dark);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.form{display:grid;gap:14px}
+.err{color:var(--red);font-size:14px;min-height:20px}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(14,47,102,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:50;overflow:auto}
+.modal.open{display:flex}
+.modal .card{width:min(760px,100%);animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.x{float:right;font-size:26px;line-height:1;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;transition:.3s;z-index:60;max-width:90vw;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+.skeleton{height:14px;border-radius:7px;background:linear-gradient(90deg,#eef2f6,#f7f9fb,#eef2f6);background-size:200% 100%;animation:sk 1.2s infinite;margin:8px 0}
+@keyframes sk{to{background-position:-200% 0}}
+
+
+
+
+
+/* přehled */
+.ovsum{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.ovgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.ovg h2{font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.ovg>p{color:var(--muted);font-size:14px;margin-bottom:12px}
+.ovi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;color:inherit;text-decoration:none}
+.ovi:hover{background:var(--soft)}
+.ovi span{display:flex;flex-direction:column}
+.ovi small{color:var(--muted);font-size:12.5px}
+.ovi b.n{font-size:15px;color:var(--blue-dark);white-space:nowrap}
+.ovi.off{opacity:.55;cursor:default}
+.ovi.off:hover{background:none}
+@media (max-width:900px){.ovgrid{grid-template-columns:1fr}.ovsum{grid-template-columns:1fr 1fr}}
+/* menu se skupinami */
+.menu2{display:flex;gap:4px;align-items:center}
+.menu2>button,.dd>button{padding:9px 14px;border-radius:10px;color:#dbe7f7;font-weight:500;position:relative;display:flex;align-items:center;gap:6px}
+.menu2>button.on,.menu2>button:hover,.dd>button.on,.dd:hover>button,.dd.open>button{background:rgba(255,255,255,.14);color:#fff}
+.dd>button i{font-style:normal;font-size:11px;opacity:.8;transition:transform .2s}
+.dd:hover>button i,.dd.open>button i{transform:rotate(180deg)}
+.dd{position:relative}
+.ddm{position:absolute;top:100%;left:0;z-index:45;min-width:230px;background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(14,47,102,.22);padding:8px;display:none;margin-top:0}
+.dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
+.ddm-wide{columns:2;column-gap:4px;min-width:440px}
+.dd:hover .ddm,.dd.open .ddm{display:block;animation:ddIn .16s ease}
+@keyframes ddIn{from{opacity:0;transform:translateY(-4px)}}
+.ddm a{display:block;padding:8px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:14px;cursor:pointer;break-inside:avoid}
+.ddm a:hover,.ddm a.on{background:var(--soft);color:var(--blue-dark)}
+.ddm .sep{display:block;font-size:11px;font-weight:700;color:var(--muted);padding:8px 12px 3px;text-transform:uppercase;letter-spacing:.06em;break-after:avoid}
+.menu2 .dot{position:absolute;top:2px;right:2px;min-width:18px;height:18px;border-radius:9px;background:#f0a43a;color:#111;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.appburger{display:none;color:#fff;width:42px;height:42px;border-radius:12px;place-items:center}
+.appburger:hover{background:rgba(255,255,255,.14)}
+@media (max-width:900px){
+  .appburger{display:grid;order:2}
+  .menu2{display:none;order:4;width:100%;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-radius:16px;padding:8px;margin-bottom:10px;box-shadow:0 18px 40px rgba(0,0,0,.18);max-height:72vh;overflow:auto}
+  .menu2.open{display:flex}
+  .menu2>button,.dd>button{color:var(--ink);justify-content:space-between;width:100%;padding:12px}
+  .menu2>button.on,.dd>button.on,.menu2>button:hover,.dd:hover>button,.dd.open>button{background:var(--soft);color:var(--blue-dark)}
+  .dd:hover .ddm{display:none}
+  .dd.open .ddm{display:block}
+  .ddm,.ddm-wide{position:static;box-shadow:none;min-width:0;columns:1;padding:0 0 6px 10px}
+  .dd::after{display:none}
+  .who{order:3;margin-left:auto}
+}
+/* novinky */
+.chipbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.chipbar button{padding:8px 14px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:500;color:var(--ink-2);display:flex;gap:6px;align-items:center}
+.chipbar button.on{background:var(--blue-dark);color:#fff}
+.chipbar button small{font-size:11px;background:rgba(0,0,0,.08);border-radius:999px;padding:1px 7px}
+.chipbar button.on small{background:rgba(255,255,255,.2)}
+.frow{display:flex;gap:14px;padding:14px 4px;border-bottom:1px solid #eef2f6;align-items:flex-start}
+.frow:hover{background:#fafcfe}
+.frow .d{flex:none;width:76px;font-size:13px;color:var(--muted);padding-top:2px}
+.frow .m{flex:1;min-width:0}
+.frow .m b{display:block;font-size:15px}
+.frow .m small{display:block;color:var(--muted);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.frow .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ftools{display:grid;grid-template-columns:1fr 180px;gap:10px}
+@media (max-width:560px){.ftools{grid-template-columns:1fr}.frow{flex-direction:column;gap:4px}.frow .d{width:auto}}
+/* dražby */
+.afilters{display:grid;grid-template-columns:2fr repeat(4,1fr) auto;gap:10px;align-items:end}
+.afilters .field input,.afilters .field select{padding:10px 12px}
+.astats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:14px 0 4px}
+.astats b{color:var(--ink)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:16px}
+.acard{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;text-decoration:none;color:inherit}
+.acard:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(14,47,102,.1)}
+.acard .ph{height:150px;background:linear-gradient(135deg,#6e9fdc,#1d4f97) center/cover;position:relative}
+.acard .ph span{position:absolute;left:10px;top:10px}
+.acard .bd{padding:14px 16px 16px;display:grid;gap:6px;flex:1}
+.acard h3{font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acard .price{font-size:20px;font-weight:700;color:var(--blue-dark)}
+.acard .meta{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;margin-top:auto}
+.wlist{display:grid;gap:8px;margin-top:10px}
+.wlist div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px}
+@media (max-width:900px){.afilters{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.afilters{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .grid2,.tiles{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .prow{grid-template-columns:1fr 1fr}
+  .nav{height:auto;flex-wrap:wrap;padding:12px 0}
+  .hide-m{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .tiles{grid-template-columns:1fr 1fr}
+  .kv{grid-template-columns:1fr}
+  .kv dt{margin-top:6px}
+  .srow{flex-wrap:wrap;padding:6px}
+  .srow .btn{width:100%}
+  .prow{grid-template-columns:1fr}
+  table thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border-bottom:1px solid var(--line);padding:8px 0}
+  td{border:0;padding:4px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><i><b></b><b></b><b></b></i>CLARIX<span>MONITOR</span></a>
+    <button class="appburger" id="appBurger" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
+    <nav class="menu2" id="tabs">
+      <button data-tab="overview">Přehled</button>
+      <div class="dd"><button data-tab="check" aria-haspopup="true">Firmy <i>▾</i></button><div class="ddm">
+        <a data-go="check:po">Prověřit firmu</a><a data-go="check:fo">Prověřit osobu</a><a data-go="watch">Hlídané subjekty</a></div></div>
+      <div class="dd"><button data-tab="feeds" aria-haspopup="true">Novinky <i>▾</i></button><div class="ddm ddm-wide">
+        <span class="sep">Firmy</span><a data-go="feeds:nove_firmy">Nové firmy</a><a data-go="feeds:nove_firmy:as">Nové akciové společnosti</a><a data-go="feeds:zanikle_firmy">Vymazané firmy</a><a data-go="feeds:nove_zivnosti">Nové živnosti</a><a data-go="feeds:ov">Obchodní věstník</a>
+        <span class="sep">Rizika</span><a data-go="feeds:nove_insolvence">Nové insolvence</a><a data-go="feeds:mpsv">Insolventní zaměstnavatelé</a><a data-go="feeds:desky">Úřední desky</a>
+        <span class="sep">Peníze</span><a data-go="feeds:dluhopisy">Dluhopisy a emise</a><a data-go="feeds:dluhopisy:cz">České emise</a><a data-go="feeds:zakazky">Veřejné zakázky</a><a data-go="feeds:cnb_subjekty">Nové subjekty ČNB</a></div></div>
+      <div class="dd"><button data-tab="auctions" aria-haspopup="true">Dražby <i>▾</i></button><div class="ddm ddm-wide">
+        <span class="sep">Druh</span><a data-go="auctions:">Všechny dražby</a><a data-go="auctions:category=byt">Byty</a><a data-go="auctions:category=dum">Rodinné domy</a><a data-go="auctions:category=pozemek">Pozemky</a><a data-go="auctions:category=komercni">Komerční objekty</a><a data-go="auctions:category=rekreace">Chaty a chalupy</a><a data-go="auctions:category=podil">Spoluvlastnické podíly</a><a data-go="auctions:category=vozidlo">Vozidla</a><a data-go="auctions:category=movita">Movité věci</a>
+        <span class="sep">Typ</span><a data-go="auctions:atype=exekucni">Exekuční</a><a data-go="auctions:atype=dobrovolna">Dobrovolné</a><a data-go="auctions:atype=verejna">Majetek státu a obcí</a></div></div>
+      <button data-tab="events">Upozornění<span class="dot hidden" id="dot"></span></button>
+      <button data-tab="settings">Nastavení</button>
+    </nav>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 id="heroTitle">Prověřte firmu nebo osobu – zdarma</h1>
+    <p>Data přímo ze státních rejstříků: ARES, obchodní rejstřík, insolvenční rejstřík (ISIR) a registr plátců DPH.</p>
+    <div class="sbox">
+      <div class="mode"><button class="on" data-mode="po">Firma (IČO / název)</button><button data-mode="fo">Fyzická osoba</button></div>
+      <form class="srow" id="fPo"><svg width="20" height="20" fill="none" stroke="#3d4451" stroke-width="2"><circle cx="9" cy="9" r="7"/><path d="m14 14 5 5"/></svg>
+        <input id="qPo" placeholder="Zadejte IČO nebo název firmy (min. 3 znaky)" autocomplete="off"><button class="btn btn-primary">Vyhledat</button></form>
+      <form class="prow hidden" id="fFo">
+        <input id="pName" placeholder="Příjmení *" required><input id="pFirst" placeholder="Jméno"><input id="pBirth" placeholder="Datum narození (1.1.1980)">
+        <button class="btn btn-primary">Prověřit v ISIR</button></form>
+      <p class="hint" id="hint">Tip: zadejte 8místné IČO pro okamžitý výsledek.</p>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ===== PŘEHLED ===== -->
+  <section id="tab-overview" class="hidden">
+    <div class="ovsum" id="ovSum"></div>
+    <div class="ovgrid" id="ovGrid"></div>
+  </section>
+  <!-- ===== PROVĚŘIT ===== -->
+  <section id="tab-check">
+    <div class="grid2">
+      <div class="card"><div class="section-title"><h2>Výsledky</h2><span class="muted" id="resCount"></span></div>
+        <div class="results" id="results"><div class="empty">Zadejte IČO, název firmy nebo jméno osoby.</div></div></div>
+      <div class="card" id="detail"><div class="empty">Vyberte subjekt ze seznamu a zobrazí se kompletní prověrka.</div></div>
+    </div>
+  </section>
+
+  <!-- ===== HLÍDANÉ ===== -->
+  <section id="tab-watch" class="hidden">
+    <div class="tiles">
+      <div class="tile blue"><b id="tAll">0</b><span>hlídaných subjektů</span></div>
+      <div class="tile amber"><b id="tPending">0</b><span>před schválením</span></div>
+      <div class="tile red"><b id="tActive">0</b><span>v insolvenci</span></div>
+      <div class="tile"><b id="tNew">0</b><span>nových upozornění</span></div>
+    </div>
+    <div class="card">
+      <div class="section-title"><h2>Hlídané subjekty</h2>
+        <div class="toolbar">
+          <button class="btn btn-primary btn-sm" id="bCheck">Zkontrolovat nyní</button>
+          <label class="btn btn-white btn-sm">Import XLS/CSV<input type="file" id="fileImp" accept=".csv,.xlsx" hidden></label>
+          <a class="btn btn-white btn-sm" href="/api/export?format=xlsx">Export XLSX</a>
+          <a class="btn btn-white btn-sm" href="/api/export">Export CSV</a>
+          <button class="btn btn-white btn-sm" id="bTpl">Vzorový soubor</button>
+        </div></div>
+      <div class="toolbar" style="margin-bottom:12px"><input class="search" id="filter" placeholder="Filtrovat podle názvu, IČO nebo poznámky…">
+        <select id="fStatus" class="search" style="flex:0 0 200px"><option value="">Všechny stavy</option><option value="PRED_SCHVALENIM">Před schválením</option><option value="SCHVALENO">Schváleno</option><option value="V_RIZENI">V řízení</option><option value="UKONCENO">Ukončené řízení</option><option value="SLEDOVANO">Sledováno</option></select></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>Subjekt</th><th>Stav</th><th>Poslední kontrola</th><th>Poznámka</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+      <div class="empty hidden" id="wEmpty">Zatím nic nehlídáte. Vyhledejte firmu nebo osobu v záložce <b>Prověřit</b> a klikněte na <b>Hlídat</b>, nebo nahrajte seznam z Excelu.</div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== NOVINKY ===== -->
+  <section id="tab-feeds" class="hidden">
+    <div class="card">
+      <div class="section-title"><h2>Novinky ze státních rejstříků</h2><span class="muted" id="fInfo"></span></div>
+      <div class="chipbar" id="fChips"></div>
+      <div class="ftools"><input class="search" id="fQ" placeholder="Hledat v názvu, IČO, adrese, předmětu…" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:0">
+        <select id="fDays" class="search" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px"><option value="1">Dnes a včera</option><option value="7" selected>Posledních 7 dní</option><option value="30">Posledních 30 dní</option><option value="">Vše</option></select></div>
+      <div id="fList" style="margin-top:8px"></div>
+      <div style="text-align:center;margin-top:16px"><button class="btn btn-white hidden" id="fMore">Načíst další</button></div>
+    </div>
+  </section>
+  <!-- ===== DRAŽBY ===== -->
+  <section id="tab-auctions" class="hidden">
+    <div class="card">
+      <div class="section-title"><h2>Dražby z celé ČR</h2><div class="toolbar"><button class="btn btn-white btn-sm" id="aRefresh">Aktualizovat z portálů</button><button class="btn btn-primary btn-sm" id="aSave">Hlídat tento filtr</button></div></div>
+      <form class="afilters" id="aForm">
+        <label class="field">Hledat (obec, ulice, popis, exekutor)<input id="aQ" placeholder="např. Brno, byt 2+kk, Škoda…"></label>
+        <label class="field">Kraj<select id="aKraj"><option value="">Celá ČR</option></select></label>
+        <label class="field">Druh<select id="aCat"><option value="">Vše</option></select></label>
+        <label class="field">Typ dražby<select id="aType"><option value="">Všechny</option></select></label>
+        <label class="field">Cena do (Kč)<input id="aMax" inputmode="numeric" placeholder="bez limitu"></label>
+        <label class="field">Řadit<select id="aSort"><option value="start">Nejbližší termín</option><option value="new">Nejnovější</option><option value="price">Nejlevnější</option><option value="price_desc">Nejdražší</option></select></label>
+      </form>
+      <div class="astats" id="aStats"></div>
+      <div class="wlist" id="aWatches"></div>
+    </div>
+    <div class="agrid" id="aGrid"></div>
+    <div style="text-align:center;margin-top:20px"><button class="btn btn-white hidden" id="aMore">Načíst další</button></div>
+  </section>
+  <!-- ===== UPOZORNĚNÍ ===== -->
+  <section id="tab-events" class="hidden">
+    <div class="card"><div class="section-title"><h2>Upozornění</h2><span class="muted" id="evInfo"></span></div><div id="evList"></div></div>
+  </section>
+
+  <!-- ===== NASTAVENÍ ===== -->
+  <section id="tab-settings" class="hidden">
+    <div class="grid2">
+      <div class="card"><h2 style="margin-bottom:16px">Upozornění e‑mailem</h2>
+        <form class="form" id="fSet">
+          <label class="field">Vaše jméno<input id="sName"></label>
+          <label class="field">E‑maily pro upozornění (oddělte čárkou – tým, účetní, právník)<textarea id="sNotify" rows="3"></textarea></label>
+          <div class="alert info" id="smtpInfo"></div>
+          <button class="btn btn-primary">Uložit</button>
+        </form></div>
+      <div class="card"><h2 style="margin-bottom:16px">Jak hlídání funguje</h2>
+        <ul style="padding-left:18px;display:grid;gap:10px;color:var(--ink-2)">
+          <li>Každý den v <b id="sHour">6</b>:00 porovnáme všechny vaše subjekty s insolvenčním rejstříkem.</li>
+          <li>U firem navíc hlídáme zánik subjektu v ARES a zápis mezi nespolehlivé plátce DPH.</li>
+          <li>Nové řízení, změna stavu (schválení, zamítnutí, zrušení) i nespolehlivost DPH → okamžité upozornění.</li>
+          <li>Kontrolu můžete kdykoli spustit tlačítkem <b>Zkontrolovat nyní</b>.</li>
+          <li>Rodná čísla zobrazujeme jen zkrácená (např. 850101/****).</li>
+        </ul></div>
+    </div>
+  </section>
+</main>
+
+<!-- přihlášení -->
+<div class="modal" id="mAuth"><div class="card auth">
+  <button class="x" data-close>&times;</button>
+  <h2 style="margin-bottom:6px">CLARIX MONITOR</h2><p class="muted" style="margin-bottom:18px">Účet je zdarma. Hlídejte firmy i osoby a dostávejte upozornění.</p>
+  <div class="seg"><button class="on" data-am="login">Přihlásit</button><button data-am="register">Registrovat zdarma</button></div>
+  <form class="form" id="fAuth">
+    <label class="field hidden" id="aNameW">Jméno<input id="aName" autocomplete="name"></label>
+    <label class="field">E‑mail<input id="aEmail" type="email" required autocomplete="email"></label>
+    <label class="field">Heslo<input id="aPw" type="password" required minlength="8" autocomplete="current-password"></label>
+    <div class="err" id="aErr"></div>
+    <button class="btn btn-primary" id="aBtn">Přihlásit</button>
+  </form>
+</div></div>
+
+<!-- detail hlídaného subjektu -->
+<div class="modal" id="mSub"><div class="card" id="mSubBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kcz=v=>v!=null?Number(v).toLocaleString('cs-CZ')+' Kč':'—';
+const fmtD=d=>{if(!d)return'—';const m=String(d).match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/);return m?`${+m[3]}. ${+m[2]}. ${m[1]}${m[4]?' '+m[4]:''}`:d};
+let ME=null, SUBS=[], pendingWatch=null;
+
+async function api(path,opt={}){
+  const r=await fetch(path,{credentials:'same-origin',headers:opt.body&&!(opt.body instanceof Blob)&&!(opt.body instanceof File)?{'Content-Type':'application/json'}:{},...opt});
+  let d={};try{d=await r.json()}catch{}
+  if(!r.ok){const e=new Error(d.error||('Chyba '+r.status));e.status=r.status;throw e}
+  return d;
+}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3800)}
+const pillFor=s=>({PRED_SCHVALENIM:['w','Před schválením'],SCHVALENO:['x','V insolvenci'],V_RIZENI:['x','V řízení'],UKONCENO:['g','Ukončené řízení'],SLEDOVANO:['s','Sledováno']}[s]||['s',s]);
+
+/* ---------- tabs ---------- */
+function show(tab){
+  if(!['check','auctions','feeds','overview'].includes(tab)&&!ME){openAuth();return}
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  $$('main>section').forEach(s=>s.classList.toggle('hidden',s.id!=='tab-'+tab));
+  $('.hero').classList.toggle('hidden',tab!=='check');
+  history.replaceState(null,'','?tab='+tab);
+  if(tab==='watch')loadSubs();
+  if(tab==='events')loadEvents();
+  if(tab==='settings')loadSettings();
+  if(tab==='auctions')loadAuctions();
+  if(tab==='feeds')loadFeeds();
+  if(tab==='overview')loadOverview();
+}
+$$('#tabs button[data-tab]').forEach(b=>b.onclick=()=>{show(b.dataset.tab);if(!b.parentElement.classList.contains('dd'))closeMenus()});
+
+/* ---------- auth ---------- */
+let amode='login';
+function openAuth(m='login'){setAm(m);$('#mAuth').classList.add('open');setTimeout(()=>$('#aEmail').focus(),50)}
+function setAm(m){amode=m;$$('[data-am]').forEach(b=>b.classList.toggle('on',b.dataset.am===m));$('#aNameW').classList.toggle('hidden',m!=='register');$('#aBtn').textContent=m==='login'?'Přihlásit':'Vytvořit účet zdarma';$('#aPw').autocomplete=m==='login'?'current-password':'new-password';$('#aErr').textContent=''}
+$$('[data-am]').forEach(b=>b.onclick=()=>setAm(b.dataset.am));
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('open'));
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+$('#fAuth').onsubmit=async e=>{e.preventDefault();$('#aErr').textContent='';$('#aBtn').disabled=true;
+  try{await api('/api/'+amode,{method:'POST',body:JSON.stringify({email:$('#aEmail').value,password:$('#aPw').value,name:$('#aName').value})});
+    $('#mAuth').classList.remove('open');await loadMe();toast(amode==='login'?'Přihlášeno.':'Účet vytvořen. Vítejte!');
+    if(pendingWatch){const p=pendingWatch;pendingWatch=null;watch(p)}}
+  catch(err){$('#aErr').textContent=err.message}finally{$('#aBtn').disabled=false}};
+async function loadMe(){
+  try{ME=await api('/api/me')}catch{ME=null}
+  $('#who').innerHTML=ME?`<span class="hide-m">${esc(ME.name||ME.email)}</span><button class="btn btn-white btn-sm" id="bOut">Odhlásit</button>`
+    :`<button class="btn btn-white btn-sm" id="bIn">Přihlásit / Registrovat</button>`;
+  $('#bOut')&&($('#bOut').onclick=async()=>{await api('/api/logout',{method:'POST'});ME=null;loadMe();show('check')});
+  $('#bIn')&&($('#bIn').onclick=()=>openAuth());
+  const dot=$('#dot');if(ME&&ME.unseen){dot.textContent=ME.unseen;dot.classList.remove('hidden')}else dot.classList.add('hidden');
+}
+
+/* ---------- search ---------- */
+let mode='po';
+$$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));
+  $('#fPo').classList.toggle('hidden',mode!=='po');$('#fFo').classList.toggle('hidden',mode!=='fo');
+  $('#hint').textContent=mode==='po'?'Tip: zadejte 8místné IČO pro okamžitý výsledek.':'Hledáme v insolvenčním rejstříku. Datum narození zpřesní výsledek.'});
+let st;
+$('#qPo').addEventListener('input',()=>{clearTimeout(st);const v=$('#qPo').value.trim();if(v.length>=3)st=setTimeout(()=>searchPo(v),350)});
+$('#fPo').onsubmit=e=>{e.preventDefault();searchPo($('#qPo').value.trim())};
+async function searchPo(v){
+  if(!v)return;show('check');
+  $('#results').innerHTML='<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+  try{const d=await api('/api/search?q='+encodeURIComponent(v));
+    $('#resCount').textContent=d.results.length?d.results.length+' nalezeno':'';
+    $('#results').innerHTML=d.results.length?d.results.map(r=>`<button class="res" data-ico="${esc(r.ico)}"><div><b>${esc(r.name)}</b><small>IČO ${esc(r.ico)} · ${esc(r.address)}</small></div>${r.dissolved?'<span class="pill g">Zaniklý</span>':'<span class="pill s">Aktivní</span>'}</button>`).join('')
+      :'<div class="empty">Nic nenalezeno. Zkuste jiný název nebo IČO.</div>';
+    $$('.res[data-ico]').forEach(b=>b.onclick=()=>{$$('.res').forEach(x=>x.classList.remove('on'));b.classList.add('on');company(b.dataset.ico)});
+    if(d.results.length===1)company(d.results[0].ico);
+  }catch(err){$('#results').innerHTML=`<div class="alert bad">${esc(err.message)}</div>`}
+}
+function procHtml(list){
+  if(!list.length)return'<div class="alert ok">✓ V insolvenčním rejstříku nenalezeno žádné řízení.</div>';
+  return list.map(p=>`<div class="proc"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${esc(p.spis)} · ${esc(p.name)}</b><span class="pill ${p.active?'x':'g'}">${esc(p.stateLabel)}</span></div>
+    <span class="muted">${esc(p.court)}${p.birth?' · nar. '+fmtD(p.birth):''}${p.rc?' · RČ '+esc(p.rc):''}${p.ico?' · IČO '+esc(p.ico):''}</span>
+    ${p.address?`<span class="muted">${esc(p.address)}</span>`:''}
+    ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Otevřít spis v ISIR ↗</a>`:''}</div>`).join('');
+}
+async function company(ico){
+  const el=$('#detail');el.innerHTML='<div class="skeleton" style="width:60%;height:22px"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton" style="width:80%"></div><p class="muted" style="margin-top:12px"><span class="spin"></span> Načítám ARES, obchodní rejstřík, ISIR, registr DPH, registr smluv, dotace a datové schránky…</p>';
+  if(innerWidth<900)el.scrollIntoView({behavior:'smooth'});
+  try{const d=await api('/api/company/'+ico), b=d.basic, vr=d.vr, dph=d.dph, act=d.isir.filter(p=>p.active);
+    const risk=act.length?`<div class="alert bad">⚠ Subjekt je v insolvenčním řízení (${act.length}).</div>`:dph&&dph.unreliable==='ANO'?'<div class="alert bad">⚠ Nespolehlivý plátce DPH.</div>':b.dissolved?'<div class="alert bad">Subjekt zanikl '+fmtD(b.dissolved)+'.</div>':'<div class="alert ok">✓ Bez rizikových záznamů v ISIR a registru DPH.</div>';
+    el.innerHTML=`<div class="section-title"><div><h2>${esc(b.name)}</h2><span class="muted">IČO ${esc(b.ico)}${b.dic?' · DIČ '+esc(b.dic):''}</span></div>
+      <button class="btn btn-primary" id="bWatch">+ Hlídat</button></div>${risk}
+      <div class="box"><h3>Základní údaje (ARES)</h3><dl class="kv"><dt>Sídlo</dt><dd>${esc(b.address)||'—'}</dd><dt>Vznik</dt><dd>${fmtD(b.founded)}</dd>${b.dissolved?`<dt>Zánik</dt><dd>${fmtD(b.dissolved)}</dd>`:''}
+        ${vr?`<dt>Spisová značka</dt><dd>${esc(vr.fileNo)||'—'}</dd><dt>Základní kapitál</dt><dd>${vr.capital!=null?Number(vr.capital).toLocaleString('cs-CZ')+' '+esc(vr.currency||'Kč'):'—'}</dd>`:''}<dt>Aktualizace</dt><dd>${fmtD(b.updated)}</dd></dl></div>
+      ${vr&&(vr.statutory.length||vr.partners.length)?`<div class="box"><h3>Statutární orgán a společníci</h3>${vr.statutory.map(p=>`<div>${esc(p.name)} <span class="muted">– ${esc(p.role)}${p.since?', od '+fmtD(p.since):''}</span></div>`).join('')}${vr.partners.map(p=>`<div>${esc(p.name)} <span class="muted">– společník</span></div>`).join('')}</div>`:''}
+      <div class="box"><h3>Insolvenční rejstřík (ISIR)</h3>${procHtml(d.isir)}</div>
+      <div class="box"><h3>Registr plátců DPH</h3>${dph?`<div>Nespolehlivý plátce: <b style="color:${dph.unreliable==='ANO'?'var(--red)':'var(--green)'}">${esc(dph.unreliable)}</b>${dph.office?' · finanční úřad '+esc(dph.office):''}</div>
+        ${dph.accounts.length?`<p class="muted" style="margin:10px 0 6px">Zveřejněné bankovní účty (${dph.accounts.length}):</p><div class="chips">${dph.accounts.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:'<p class="muted">Žádné zveřejněné účty.</p>'}`:'<p class="muted">Subjekt není plátcem DPH.</p>'}</div>
+      <div class="box"><h3>Datová schránka</h3>${(d.datovka||[]).length?d.datovka.map(x=>`<div><b>${esc(x.id)}</b> <span class="muted">– ${esc(x.type)}${x.pdz?' · přijímá poštovní datové zprávy':''}</span> · <a href="${esc(x.url)}" target="_blank" rel="noopener">detail ↗</a></div>`).join(''):'<p class="muted">Datová schránka nenalezena.</p>'}</div>
+      <div class="box"><h3>Registr smluv${d.smlouvy?` <span class="pill s">${d.smlouvy.total.toLocaleString('cs-CZ')}</span>`:''}</h3>${d.smlouvy&&d.smlouvy.items.length?d.smlouvy.items.slice(0,8).map(c=>`<div class="proc"><b>${esc(c.subject||'—')}</b><span class="muted">${esc(c.publisher)} · ${esc(c.published)}${c.value?' · '+esc(c.value):''}</span>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">Otevřít smlouvu ↗</a>`:''}</div>`).join('')+(d.smlouvy.total>8?`<p style="margin-top:8px"><a href="${esc(d.smlouvy.searchUrl)}" target="_blank" rel="noopener">Všech ${d.smlouvy.total.toLocaleString('cs-CZ')} smluv v registru ↗</a></p>`:''):'<p class="muted">Žádné smlouvy v registru smluv.</p>'}</div>
+      <div class="box"><h3>Dotace${d.dotace&&d.dotace.total?` <span class="pill ok">${d.dotace.total} · ${kcz(d.dotace.sum)}</span>`:''}</h3>${d.dotace&&d.dotace.items.length?d.dotace.items.slice(0,8).map(x=>`<div class="proc"><b>${esc(x.title||'—')}</b><span class="muted">${esc(x.provider)} · ${esc(x.year)} · ${kcz(x.amount)}</span>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Detail dotace ↗</a>`:''}</div>`).join('')+`<p class="muted" style="margin-top:8px;font-size:12px">Zdroj: ${esc(d.dotace.source)} · <a href="${esc(d.dotace.searchUrl)}" target="_blank" rel="noopener">všechny dotace ↗</a></p>`:'<p class="muted">Žádné dotace nenalezeny.</p>'}</div>
+      <div class="box"><h3>Sbírka listin</h3><p class="muted" style="margin-bottom:8px">Účetní závěrky, výroční zprávy, zakladatelské listiny a notářské zápisy.</p><a class="btn btn-white btn-sm" href="${esc(d.sbirkaListinUrl)}" target="_blank" rel="noopener">Otevřít sbírku listin na justice.cz ↗</a></div>
+      ${d.errors.length?`<div class="alert info">Některé zdroje neodpověděly: ${esc(d.errors.join('; '))}</div>`:''}
+      <p class="muted" style="font-size:12px;margin-top:14px">Zdroje: ARES, obchodní rejstřík, ISIR (Ministerstvo spravedlnosti), registr plátců DPH (MF ČR), registr smluv, Hlídač státu, ISDS. Načteno ${new Date().toLocaleString('cs-CZ')}.</p>`;
+    $('#bWatch').onclick=()=>watch({kind:'po',ico:b.ico,name:b.name,dic:b.dic});
+  }catch(err){el.innerHTML=`<div class="alert bad">${esc(err.message)}</div>`}
+}
+$('#fFo').onsubmit=async e=>{e.preventDefault();show('check');
+  const name=$('#pName').value.trim(),first=$('#pFirst').value.trim(),birth=normBirth($('#pBirth').value);
+  $('#results').innerHTML='<div class="skeleton"></div><div class="skeleton"></div>';$('#resCount').textContent='';
+  $('#detail').innerHTML=`<div class="section-title"><div><h2>${esc(first+' '+name)}</h2><span class="muted">${birth?'nar. '+fmtD(birth):'bez data narození'}</span></div><button class="btn btn-primary" id="bWatchFo">+ Hlídat osobu</button></div><p class="muted"><span class="spin"></span> Prohledávám insolvenční rejstřík…</p>`;
+  $('#bWatchFo').onclick=()=>watch({kind:'fo',name,first,birth});
+  try{const d=await api(`/api/person?name=${encodeURIComponent(name)}&first=${encodeURIComponent(first)}&birth=${encodeURIComponent(birth)}`);
+    $('#results').innerHTML=`<div class="alert info">Hledání osoby probíhá v ISIR. Pro přesnou shodu doporučujeme zadat i datum narození.</div>`;
+    $('#detail').querySelector('p').outerHTML=`<div class="box"><h3>Insolvenční rejstřík (ISIR)</h3>${procHtml(d.isir)}</div>`;
+  }catch(err){$('#detail').querySelector('p').outerHTML=`<div class="alert bad">${esc(err.message)}</div>`}};
+function normBirth(v){v=v.trim();const m=v.match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})$/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:v}
+
+async function watch(p){
+  if(!ME){pendingWatch=p;openAuth('register');toast('Pro hlídání si založte účet zdarma.');return}
+  try{const d=await api('/api/subjects',{method:'POST',body:JSON.stringify(p)});toast(`Hlídáme: ${d.subject.name}`);loadMe()}
+  catch(err){toast(err.message)}
+}
+
+/* ---------- watchlist ---------- */
+async function loadSubs(){
+  try{SUBS=(await api('/api/subjects')).subjects}catch(err){toast(err.message);return}
+  $('#tAll').textContent=SUBS.length;$('#tPending').textContent=SUBS.filter(s=>s.status==='PRED_SCHVALENIM').length;
+  $('#tActive').textContent=SUBS.filter(s=>['SCHVALENO','V_RIZENI'].includes(s.status)).length;$('#tNew').textContent=ME?ME.unseen:0;
+  renderSubs();
+}
+function renderSubs(){
+  const f=$('#filter').value.toLowerCase(),fs=$('#fStatus').value;
+  const rows=SUBS.filter(s=>(!fs||s.status===fs)&&(!f||[s.name,s.first,s.ico,s.note].join(' ').toLowerCase().includes(f)));
+  $('#wEmpty').classList.toggle('hidden',SUBS.length>0);
+  $('#tbody').innerHTML=rows.map(s=>{const [c,t]=pillFor(s.status);
+    return `<tr data-id="${s.id}"><td><a href="#" data-open="${s.id}"><b>${esc(s.kind==='fo'?(s.first+' '+s.name).trim():s.name)}</b></a><br><small class="muted">${s.kind==='po'?'IČO '+esc(s.ico):'Fyzická osoba'+(s.birth?' · nar. '+fmtD(s.birth):'')}${s.snapshot&&s.snapshot.dph==='ANO'?' · <b style="color:var(--red)">nespolehlivý plátce DPH</b>':''}</small></td>
+      <td><span class="pill ${c}">${t}</span></td><td class="muted">${fmtD(s.last_check)}</td>
+      <td><input class="note" value="${esc(s.note)}" placeholder="Přidat poznámku…" data-note="${s.id}"></td>
+      <td style="text-align:right"><button class="btn btn-danger btn-sm" data-del="${s.id}" title="Přestat hlídat">✕</button></td></tr>`}).join('');
+  $$('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Přestat hlídat tento subjekt?'))return;await api('/api/subjects/'+b.dataset.del,{method:'DELETE'});toast('Odebráno.');loadSubs()});
+  $$('[data-note]').forEach(i=>i.onchange=async()=>{await api('/api/subjects/'+i.dataset.note,{method:'PATCH',body:JSON.stringify({note:i.value})});toast('Poznámka uložena.')});
+  $$('[data-open]').forEach(a=>a.onclick=e=>{e.preventDefault();openSub(a.dataset.open)});
+}
+$('#filter').oninput=renderSubs;$('#fStatus').onchange=renderSubs;
+async function openSub(id){
+  const m=$('#mSub'),b=$('#mSubBody');m.classList.add('open');b.innerHTML='<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+  try{const d=await api('/api/subjects/'+id),s=d.subject;
+    b.innerHTML=`<button class="x" data-close>&times;</button><h2>${esc(s.kind==='fo'?(s.first+' '+s.name):s.name)}</h2><p class="muted">${s.kind==='po'?'IČO '+esc(s.ico):'Fyzická osoba'} · hlídáno od ${fmtD(s.created)}</p>
+      ${s.kind==='po'?`<p style="margin-top:8px"><a href="#" id="toCheck">Zobrazit kompletní prověrku firmy →</a></p>`:''}
+      <div class="box"><h3>Insolvenční řízení</h3>${procHtml(d.isir)}</div>
+      <div class="box"><h3>Historie upozornění</h3>${d.events.filter(e=>e.kind!=='isir_history').map(e=>`<div class="proc"><b>${esc(e.title)}</b><span class="muted">${esc(e.detail)} · ${fmtD(e.created)}</span></div>`).join('')||'<p class="muted">Zatím žádné změny.</p>'}</div>`;
+    b.querySelector('[data-close]').onclick=()=>m.classList.remove('open');
+    $('#toCheck')&&($('#toCheck').onclick=e=>{e.preventDefault();m.classList.remove('open');show('check');company(s.ico)});
+  }catch(err){b.innerHTML=`<div class="alert bad">${esc(err.message)}</div>`}
+}
+$('#bCheck').onclick=async()=>{const b=$('#bCheck');b.disabled=true;b.innerHTML='<span class="spin"></span> Kontroluji…';
+  try{const d=await api('/api/check',{method:'POST'});toast(d.new?`Nová upozornění: ${d.new}`:'Hotovo – žádné nové změny.'+(d.errors?` (${d.errors} subjektů se nepodařilo ověřit)`:''));await loadMe();loadSubs()}
+  catch(err){toast(err.message)}finally{b.disabled=false;b.textContent='Zkontrolovat nyní'}};
+$('#fileImp').onchange=async e=>{const f=e.target.files[0];if(!f)return;toast('Nahrávám '+f.name+'…');
+  try{const d=await api('/api/import?name='+encodeURIComponent(f.name),{method:'POST',body:f});
+    toast(`Přidáno ${d.added}, přeskočeno ${d.skipped}. Kontrola ISIR běží na pozadí.`);if(d.errors.length)alert(d.errors.join('\n'));loadSubs();setTimeout(loadSubs,8000)}
+  catch(err){toast(err.message)}e.target.value=''};
+$('#bTpl').onclick=()=>{const csv='﻿ico;prijmeni;jmeno;datum_narozeni;poznamka\n27074358;;;;firma podle IČO\n;Novák;Jan;1.1.1980;fyzická osoba\n';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='vzor-import.csv';a.click()};
+
+/* ---------- events ---------- */
+async function loadEvents(){
+  try{const d=await api('/api/events');
+    $('#evInfo').textContent=d.events.length?d.events.length+' záznamů':'';
+    $('#evList').innerHTML=d.events.length?d.events.map(e=>`<div class="ev ${e.seen?'':'unseen'}"><div class="ic ${esc(e.kind)}">${e.kind==='dph'?'DPH':e.kind==='ares'?'A':'!'}</div><div><b>${esc(e.title)}</b><small>${esc(e.detail)} · ${fmtD(e.created)}</small>${e.url?`<br><a href="${esc(e.url)}" target="_blank" rel="noopener">Otevřít v ISIR ↗</a>`:''}</div></div>`).join('')
+      :'<div class="empty">Zatím žádná upozornění. Jakmile se u hlídaného subjektu něco změní, uvidíte to tady (a v e‑mailu).</div>';
+    if(d.events.some(e=>!e.seen)){await api('/api/events/seen',{method:'POST'});loadMe()}
+  }catch(err){toast(err.message)}
+}
+/* ---------- settings ---------- */
+function loadSettings(){if(!ME)return;$('#sName').value=ME.name||'';$('#sNotify').value=ME.notify||ME.email;$('#sHour').textContent=ME.checkHour;
+  $('#smtpInfo').innerHTML=ME.smtp?'✓ Odesílání e‑mailů je zapnuté.':'E‑maily se zatím neodesílají – správce musí na serveru nastavit SMTP (viz README). Upozornění vidíte v záložce Upozornění.'}
+$('#fSet').onsubmit=async e=>{e.preventDefault();await api('/api/me',{method:'PATCH',body:JSON.stringify({name:$('#sName').value,notify:$('#sNotify').value})});await loadMe();toast('Uloženo.')};
+
+
+
+/* ---------- novinky ---------- */
+let FST=null, fFeed='nove_firmy', fAs=false, fCz=false, fOff=0;
+const FEED_HELP={nove_firmy:'Nově zapsané firmy ve veřejném rejstříku (ARES, denní dávky).',zanikle_firmy:'Firmy vymazané z veřejného rejstříku.',nove_zivnosti:'Noví podnikatelé v živnostenském rejstříku.',nove_insolvence:'Nově zahájená insolvenční řízení v celé ČR (ISIR).',ov:'Obchodní věstník: likvidace, valné hromady, úpisy akcií, konkurzy, fúze.',dluhopisy:'ČNB: schválené prospekty a nové emise dluhopisů (konečné podmínky).',zakazky:'Věstník veřejných zakázek: nové zakázky a výsledky.',cnb_subjekty:'ČNB: banky, směnárny, nebankovní poskytovatelé a zprostředkovatelé.',mpsv:'MPSV: insolventní zaměstnavatelé (mzdové nároky).',desky:'Úřední desky soudů, úřadů a obcí (otevřená data).'};
+async function loadFeeds(reset=true){
+  if(!FST){try{FST=await api('/api/feeds/stats')}catch(err){toast(err.message);return}}
+  const chips=[['nove_firmy',false],['nove_firmy',true],...Object.keys(FST.feeds).filter(k=>k!=='nove_firmy').flatMap(k=>k==='dluhopisy'?[[k,false],[k,'cz']]:[[k,false]])];
+  $('#fChips').innerHTML=chips.map(([k,as])=>{const b=FST.by[k]||{};const n=as===true?FST.newAsWeek:(b.week||0);
+    const isCz=as==='cz', on=k===fFeed&&(isCz?fCz:(!fCz&&(!!as)===fAs));
+    return `<button data-f="${k}" data-as="${isCz?'cz':(as?1:0)}" class="${on?'on':''}">${isCz?'České emise':as?'Nové a.s.':esc(FST.feeds[k])}<small>${isCz?FST.czBondsWeek:n}</small></button>`}).join('');
+  $$('#fChips button').forEach(b=>b.onclick=()=>{fFeed=b.dataset.f;fAs=b.dataset.as==='1';fCz=b.dataset.as==='cz';if(fFeed==='dluhopisy')$('#fDays').value='30';loadFeeds()});
+  if(reset){fOff=0;$('#fList').innerHTML='<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>'}
+  const p=new URLSearchParams({feed:fFeed,q:$('#fQ').value,days:$('#fDays').value,offset:fOff,limit:50});if(fAs)p.set('as','1');if(fCz)p.set('cz','1');
+  try{const d=await api('/api/feeds?'+p);
+    const html=d.items.map(i=>`<div class="frow"><div class="d">${i.item_date?fmtD(i.item_date):fmtD(i.first_seen)}</div><div class="m"><b>${esc(i.title)}</b><small>${esc(i.subtitle)}${i.ico?' · IČO '+esc(i.ico):''}</small>
+      <div class="acts">${i.url?`<a class="btn btn-white btn-sm" href="${esc(i.url)}" target="_blank" rel="noopener">Zdroj ↗</a>`:''}${i.ico?`<button class="btn btn-white btn-sm" data-chk="${esc(i.ico)}">Prověřit</button><button class="btn btn-white btn-sm" data-wt="${esc(i.ico)}" data-nm="${esc(i.title)}">+ Hlídat</button>`:''}</div></div></div>`).join('');
+    if(reset)$('#fList').innerHTML=`<p class="muted" style="margin:4px 0 6px">${esc(fAs?'Nově zapsané akciové společnosti.':fCz?'Prospekty a emise českých emitentů (ISIN CZ…).':FEED_HELP[fFeed]||'')} Nalezeno <b>${d.total.toLocaleString('cs-CZ')}</b>.</p>`+(html||'<div class="empty">Zatím nic. Data se stahují automaticky – první načtení může trvat několik minut.</div>');
+    else $('#fList').insertAdjacentHTML('beforeend',html);
+    fOff+=d.items.length;$('#fMore').classList.toggle('hidden',fOff>=d.total);
+    $$('[data-chk]').forEach(b=>b.onclick=()=>{show('check');company(b.dataset.chk)});
+    $$('[data-wt]').forEach(b=>b.onclick=()=>watch({kind:'po',ico:b.dataset.wt}));
+    const runs=FST.runs.filter(r=>r.feed===fFeed);$('#fInfo').textContent=runs[0]&&runs[0].finished?'Aktualizováno '+fmtD(runs[0].finished):(FST.busy.length?'Stahuji…':'');
+  }catch(err){$('#fList').innerHTML=`<div class="alert bad">${esc(err.message)}</div>`}
+}
+let ft;$('#fQ').addEventListener('input',()=>{clearTimeout(ft);ft=setTimeout(()=>loadFeeds(),400)});
+$('#fDays').onchange=()=>loadFeeds();$('#fMore').onclick=()=>loadFeeds(false);
+
+/* ---------- dražby ---------- */
+let AST=null, aOff=0;
+const kc=v=>v?Number(v).toLocaleString('cs-CZ')+' Kč':'Cena neuvedena';
+async function loadAuctions(reset=true){
+  if(!AST){try{AST=await api('/api/auctions/stats');
+    const fill=(sel,obj)=>{const el=$(sel);if(el.options.length>1)return;Object.entries(obj).forEach(([k,v])=>el.insertAdjacentHTML('beforeend',`<option value="${esc(Array.isArray(obj)?v:k)}">${esc(v)}</option>`))};
+    fill('#aKraj',AST.kraje);fill('#aCat',AST.categories);fill('#aType',AST.types);}catch(err){toast(err.message)}
+    if(aPreset){$('#aCat').value=aPreset.category||'';$('#aType').value=aPreset.atype||'';$('#aKraj').value=aPreset.kraj||'';aPreset=null}}
+  if(reset){aOff=0;$('#aGrid').innerHTML='<div class="skeleton"></div><div class="skeleton"></div>'}
+  const p=new URLSearchParams({q:$('#aQ').value,kraj:$('#aKraj').value,category:$('#aCat').value,atype:$('#aType').value,price_max:$('#aMax').value.replace(/\D/g,''),sort:$('#aSort').value,offset:aOff,limit:48});
+  try{const d=await api('/api/auctions?'+p);
+    const html=d.items.map(a=>`<a class="acard" href="${esc(a.url)}" target="_blank" rel="noopener"><div class="ph" style="${a.image?`background-image:url('${esc(a.image)}')`:''}"><span class="pill s">${esc(a.atypeLabel||'Dražba')}</span></div>
+      <div class="bd"><span class="pill g" style="justify-self:start">${esc(a.categoryLabel)}</span><h3>${esc(a.title)}</h3><div class="price">${kc(a.price_min)}</div>
+      ${a.estimate?`<small class="muted">Odhad: ${kc(a.estimate)}</small>`:''}<small class="muted">📍 ${esc([a.obec,a.okres&&a.okres!==a.obec?a.okres:'',a.kraj].filter(Boolean).join(', ')||a.address||'—')}</small>
+      <div class="meta"><span>🗓 ${a.start_at?fmtD(a.start_at):'termín neuveden'}</span><span>${esc(AST&&AST.sources[a.source]||a.source)}</span></div></div></a>`).join('');
+    if(reset)$('#aGrid').innerHTML=html||'<div class="card empty" style="grid-column:1/-1">Žádné dražby neodpovídají filtru.'+(AST&&!AST.upcoming?' Databáze je zatím prázdná – klikněte na <b>Aktualizovat z portálů</b>.':'')+'</div>';
+    else $('#aGrid').insertAdjacentHTML('beforeend',html);
+    aOff+=d.items.length;$('#aMore').classList.toggle('hidden',aOff>=d.total);
+    const runs=(AST&&AST.runs)||[];const last=runs.map(r=>r.finished).filter(Boolean).sort().pop();
+    $('#aStats').innerHTML=`<span>Nalezeno <b>${d.total.toLocaleString('cs-CZ')}</b> dražeb</span>${AST?`<span>Celkem nadcházejících <b>${AST.upcoming.toLocaleString('cs-CZ')}</b></span><span>Nové dnes <b>${AST.newToday}</b></span><span>Zdroje: ${Object.entries(AST.sources).map(([k,v])=>`${esc(v)} (${AST.bySource[k]||0})`).join(', ')||'—'}</span>${last?`<span>Aktualizováno ${fmtD(last)}</span>`:''}${AST.busy?'<span><span class="spin"></span> stahuji…</span>':''}`:''}`;
+  }catch(err){$('#aGrid').innerHTML=`<div class="alert bad">${esc(err.message)}</div>`}
+  loadWatches();
+}
+async function loadWatches(){
+  if(!ME){$('#aWatches').innerHTML='';return}
+  try{const d=await api('/api/auction-watches');
+    $('#aWatches').innerHTML=d.watches.map(w=>`<div><span>🔔 <b>${esc(w.name)}</b> <span class="muted">– ${w.count} aktuálních dražeb · upozorníme na každou novou</span></span><button class="btn btn-danger btn-sm" data-wdel="${w.id}">✕</button></div>`).join('');
+    $$('[data-wdel]').forEach(b=>b.onclick=async()=>{await api('/api/auction-watches/'+b.dataset.wdel,{method:'DELETE'});loadWatches()});
+  }catch{}
+}
+let at;['#aQ','#aMax'].forEach(s=>$(s).addEventListener('input',()=>{clearTimeout(at);at=setTimeout(()=>loadAuctions(),400)}));
+['#aKraj','#aCat','#aType','#aSort'].forEach(s=>$(s).onchange=()=>loadAuctions());
+$('#aForm').onsubmit=e=>{e.preventDefault();loadAuctions()};
+$('#aMore').onclick=()=>loadAuctions(false);
+$('#aRefresh').onclick=async()=>{if(!ME){openAuth();return}try{const d=await api('/api/auctions/refresh',{method:'POST'});toast(d.busy?'Stahování už běží…':'Stahuji dražby ze všech portálů – může to trvat několik minut.');AST=null;
+  const poll=setInterval(async()=>{const s=await api('/api/auctions/stats');if(!s.busy){clearInterval(poll);AST=null;loadAuctions();toast('Dražby aktualizovány.')}},5000)}catch(err){toast(err.message)}};
+$('#aSave').onclick=async()=>{if(!ME){openAuth('register');return}
+  const f={q:$('#aQ').value,kraj:$('#aKraj').value,category:$('#aCat').value,atype:$('#aType').value,price_max:$('#aMax').value.replace(/\D/g,'')};
+  const name=prompt('Název hlídače (např. „Byty Brno do 3 mil.“):',[$('#aCat').selectedOptions[0].text,$('#aKraj').value,$('#aQ').value].filter(x=>x&&x!=='Vše').join(' – ')||'Moje dražby');if(name===null)return;
+  try{await api('/api/auction-watches',{method:'POST',body:JSON.stringify({name,filters:f})});toast('Hlídač uložen. Upozorníme vás na každou novou dražbu.');loadWatches()}catch(err){toast(err.message)}};
+
+
+
+/* ---------- přehled: všechny skupiny a kategorie ---------- */
+const OVG=[
+ ['Firmy a lidé','Prověrka a hlídání firem i osob, nové a zaniklé subjekty.',[
+  ['Prověrka firmy','check:po','ARES, rejstřík, insolvence, DPH, smlouvy, dotace…',null],['Prověrka osoby','check:po'.replace('po','fo'),'Insolvenční rejstřík podle jména',null],
+  ['Hlídané subjekty','watch','Vaše hlídané firmy a osoby','watch'],['Nové firmy','feeds:nove_firmy','za 7 dní','f:nove_firmy'],['Nové akciové společnosti','feeds:nove_firmy:as','za 7 dní','as'],
+  ['Vymazané firmy','feeds:zanikle_firmy','za 7 dní','f:zanikle_firmy'],['Nové živnosti','feeds:nove_zivnosti','za 7 dní','f:nove_zivnosti'],['Obchodní věstník','feeds:ov','za 7 dní','f:ov'],
+  ['Obchodní rejstřík a statutáři','check:po','v prověrce firmy',null],['Datová schránka','check:po','v prověrce firmy',null],['Sbírka listin','check:po','odkaz v prověrce firmy',null]]],
+ ['Rizika','Varovné signály dřív, než o ně zakopnete.',[
+  ['Nové insolvence','feeds:nove_insolvence','za 7 dní','f:nove_insolvence'],['Nespolehlivý plátce DPH a účty','check:po','v prověrce firmy',null],
+  ['Insolventní zaměstnavatelé','feeds:mpsv','za 7 dní','f:mpsv'],['Úřední desky','feeds:desky','za 7 dní','f:desky']]],
+ ['Peníze a trhy','Emise, zakázky, smlouvy a dotace.',[
+  ['Dluhopisy a emise','feeds:dluhopisy','za 7 dní','f:dluhopisy'],['České emise','feeds:dluhopisy:cz','za 7 dní','cz'],['Veřejné zakázky','feeds:zakazky','za 7 dní','f:zakazky'],
+  ['Registr smluv','check:po','v prověrce firmy',null],['Dotace','check:po','v prověrce firmy',null],['Nové subjekty ČNB','feeds:cnb_subjekty','celkem v seznamu','t:cnb_subjekty']]],
+ ['Dražby a majetek','Nadcházející dražby z pěti portálů.',[
+  ['Všechny dražby','auctions:','nadcházejících','a:all'],['Byty','auctions:category=byt','nadcházejících','c:byt'],['Rodinné domy','auctions:category=dum','nadcházejících','c:dum'],
+  ['Pozemky','auctions:category=pozemek','nadcházejících','c:pozemek'],['Komerční objekty','auctions:category=komercni','nadcházejících','c:komercni'],['Chaty a chalupy','auctions:category=rekreace','nadcházejících','c:rekreace'],
+  ['Spoluvlastnické podíly','auctions:category=podil','nadcházejících','c:podil'],['Vozidla','auctions:category=vozidlo','nadcházejících','c:vozidlo'],['Movité věci','auctions:category=movita','nadcházejících','c:movita'],
+  ['Exekuční dražby','auctions:atype=exekucni','nadcházejících','t2:exekucni'],['Dobrovolné dražby','auctions:atype=dobrovolna','nadcházejících','t2:dobrovolna'],['Majetek státu a obcí','auctions:atype=verejna','nadcházejících','t2:verejna']]],
+ ['Připravujeme','Vyžaduje placené nebo neveřejné zdroje.',[
+  ['Hlídač nemovitostí','','katastr je placený',''],['Dokumenty z katastru','','placené',''],['Katastrální data','','placené',''],['Insolvence na mapě','','ISIR + katastr',''],
+  ['Cenové mapy','','',''],['Vlastní mapové vrstvy','','',''],['Soukromá inzerce','','weby stahování zakazují',''],['Rozesílka dopisů','','',''],['Marketing','','',''],['Kurzy a školení','','',''],['Rozšíření pro Chrome','','','']]],
+];
+async function loadOverview(){
+  let F={by:{},newAsWeek:0,czBondsWeek:0},A={byCategory:{},byType:{},upcoming:0};
+  try{[F,A]=await Promise.all([api('/api/feeds/stats'),api('/api/auctions/stats')])}catch(err){toast(err.message)}
+  const num=k=>{if(k===null||k===undefined||k==='')return null;if(k==='watch')return ME?ME.subjects:null;if(k==='as')return F.newAsWeek;if(k==='cz')return F.czBondsWeek;
+    const [t,v]=k.split(':');if(t==='f')return (F.by[v]||{}).week||0;if(t==='t')return (F.by[v]||{}).total||0;if(t==='a')return A.upcoming;if(t==='c')return A.byCategory[v]||0;if(t==='t2')return A.byType[v]||0;return null};
+  const all=OVG.flatMap(g=>g[2]), live=all.filter(i=>i[1]).length;
+  $('#ovSum').innerHTML=`<div class="tile blue"><b>${OVG.length}</b><span>skupin</span></div><div class="tile"><b>${all.length}</b><span>kategorií celkem</span></div><div class="tile" style="color:var(--green)"><b>${live}</b><span>funguje už teď</span></div><div class="tile amber"><b>${all.length-live}</b><span>připravujeme</span></div>`;
+  $('#ovGrid').innerHTML=OVG.map(([name,desc,items])=>`<div class="card ovg"><h2>${esc(name)}<span class="pill ${items.some(i=>i[1])?'s':'g'}">${items.length} kategorií</span></h2><p>${esc(desc)}</p>
+    ${items.map(([t,goSpec,sub,k])=>{const n=num(k);return goSpec?`<a class="ovi" data-ovgo="${esc(goSpec)}"><span><b>${esc(t)}</b><small>${esc(sub)}</small></span><b class="n">${n===null?'→':n.toLocaleString('cs-CZ')}</b></a>`
+      :`<div class="ovi off"><span><b>${esc(t)}</b><small>${esc(sub||'připravujeme')}</small></span><span class="pill g">brzy</span></div>`}).join('')}</div>`).join('');
+  $$('[data-ovgo]').forEach(a=>a.onclick=()=>go(a.dataset.ovgo));
+}
+
+/* ---------- menu: skupiny a odkazy na kategorie ---------- */
+let aPreset=null;
+function closeMenus(){$$('.dd.open').forEach(d=>d.classList.remove('open'));$('#tabs').classList.remove('open');$('#appBurger').setAttribute('aria-expanded','false')}
+function go(spec,push=true){
+  const [tab,a,b]=spec.split(':');
+  if(tab==='feeds'){fFeed=a||'nove_firmy';fAs=b==='as';fCz=b==='cz';$('#fDays').value=fFeed==='dluhopisy'?'30':'7';}
+  if(tab==='auctions'){aPreset={category:'',atype:'',kraj:''};(a||'').split('&').filter(Boolean).forEach(kv=>{const [k,v]=kv.split('=');aPreset[k]=v});}
+  show(tab==='watch'?'watch':tab);
+  if(tab==='check'&&a){const m=document.querySelector(`[data-mode="${a}"]`);m&&m.click();setTimeout(()=>(a==='fo'?$('#pName'):$('#qPo')).focus(),50)}
+  if(tab==='auctions'&&AST)applyPreset();
+  $$('.ddm a').forEach(x=>x.classList.toggle('on',x.dataset.go===spec));
+  if(push)history.replaceState(null,'','?go='+encodeURIComponent(spec));
+  closeMenus();
+}
+function applyPreset(){if(!aPreset)return;$('#aCat').value=aPreset.category||'';$('#aType').value=aPreset.atype||'';if(aPreset.kraj!==undefined)$('#aKraj').value=aPreset.kraj||'';aPreset=null;loadAuctions()}
+$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.go)}));
+$$('.dd>button').forEach(b=>b.addEventListener('click',e=>{
+  if(matchMedia('(max-width:900px)').matches||matchMedia('(hover:none)').matches){e.stopImmediatePropagation();const d=b.parentElement,o=d.classList.contains('open');$$('.dd.open').forEach(x=>x.classList.remove('open'));d.classList.toggle('open',!o)}
+},true));
+$('#appBurger').onclick=()=>{const m=$('#tabs'),o=m.classList.toggle('open');$('#appBurger').setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!e.target.closest('.dd')&&!e.target.closest('#appBurger'))$$('.dd.open').forEach(d=>d.classList.remove('open'))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
+
+/* ---------- start ---------- */
+(async()=>{await loadMe();const p=new URLSearchParams(location.search);
+  const tab=p.get('tab');if(p.get('go'))go(p.get('go'),false);else if(tab&&tab!=='check')show(tab);else if(!p.get('q')&&!p.get('auth'))show('overview');
+  if(p.get('q')){$('#qPo').value=p.get('q');searchPo(p.get('q'))}
+  if(p.get('auth'))openAuth(p.get('auth'));
+})();
+</script>
+</body>
+</html>
