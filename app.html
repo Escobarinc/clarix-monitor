@@ -129,6 +129,12 @@ td .note:hover,td .note:focus{border-color:var(--line);background:#fff}
 
 
 
+
+/* režim bez serveru (např. GitHub Pages) */
+.nobackend{max-width:760px;margin:40px auto;text-align:center}
+.nobackend h2{font-size:26px;margin-bottom:12px}
+.nobackend p{color:var(--ink-2);margin-bottom:14px}
+.nobackend pre{background:#0e2f66;color:#fff;text-align:left;border-radius:12px;padding:14px 16px;overflow:auto;font-size:14px;margin:8px 0 16px}
 /* přehled */
 .ovsum{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
 .ovgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -685,8 +691,24 @@ $('#appBurger').onclick=()=>{const m=$('#tabs'),o=m.classList.toggle('open');$('
 document.addEventListener('click',e=>{if(!e.target.closest('.dd')&&!e.target.closest('#appBurger'))$$('.dd.open').forEach(d=>d.classList.remove('open'))});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()});
 
+
+/* ---------- bez serveru (statický hosting, např. GitHub Pages) ---------- */
+async function hasBackend(){try{const r=await fetch('/api/auctions/stats',{cache:'no-store'});if(!r.ok)return false;await r.json();return true}catch{return false}}
+function showNoBackend(){
+  document.querySelector('.hero').classList.add('hidden');
+  $('#tabs').style.display='none';$('#appBurger').style.display='none';$('#who').innerHTML='';
+  document.querySelector('main').innerHTML=`<div class="card nobackend">
+    <h2>Aplikace potřebuje svůj server</h2>
+    <p>Díváte se na verzi z GitHub Pages, kde běží jen úvodní web. Aplikace CLARIX MONITOR stahuje data ze státních rejstříků živě, a k tomu potřebuje malý server v Pythonu. Spuštění zabere minutu a nic se neinstaluje (stačí Python 3):</p>
+    <pre>git clone https://github.com/Escobarinc/clarix-monitor.git
+cd clarix-monitor
+python3 server.py</pre>
+    <p>Pak otevřete <b>http://localhost:5391/app.html</b>. Data (dražby, nové firmy, insolvence, emise…) se začnou stahovat automaticky.</p>
+    <p><a class="btn btn-primary" href="https://github.com/Escobarinc/clarix-monitor">Kód na GitHubu</a> <a class="btn btn-white" href="index.html">Zpět na úvodní web</a></p></div>`;
+}
+
 /* ---------- start ---------- */
-(async()=>{await loadMe();const p=new URLSearchParams(location.search);
+(async()=>{if(!(await hasBackend())){showNoBackend();return}await loadMe();const p=new URLSearchParams(location.search);
   const tab=p.get('tab');if(p.get('go'))go(p.get('go'),false);else if(tab&&tab!=='check')show(tab);else if(!p.get('q')&&!p.get('auth'))show('overview');
   if(p.get('q')){$('#qPo').value=p.get('q');searchPo(p.get('q'))}
   if(p.get('auth'))openAuth(p.get('auth'));
